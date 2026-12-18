@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { NAV_LINKS } from "@/data/landing";
 import {
   ArrowRightIcon,
@@ -71,13 +72,13 @@ export function Navbar() {
             >
               Login
             </button>
-            <a
-              href="#how-it-works"
+            <Link
+              href="/workspace"
               className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition-all hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
             >
               Get Started
               <ArrowRightIcon className="h-4 w-4" />
-            </a>
+            </Link>
           </div>
 
           <button
@@ -121,14 +122,14 @@ export function Navbar() {
               >
                 Login
               </button>
-              <a
-                href="#how-it-works"
+              <Link
+                href="/workspace"
                 onClick={() => setMobileMenuOpen(false)}
                 className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm"
               >
                 Get Started
                 <ArrowRightIcon className="h-4 w-4" />
-              </a>
+              </Link>
             </div>
           </div>
         )}
@@ -153,7 +154,7 @@ export function Navbar() {
                   id="login-preview-title"
                   className="text-lg font-bold text-slate-900"
                 >
-                  Student Login — Coming in Phase 2
+                  Student Accounts — Planned for a Later Phase
                 </h2>
               </div>
               <button
@@ -166,9 +167,9 @@ export function Navbar() {
               </button>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              JobReady is currently in <strong>Phase 1 (Landing Page)</strong>.
-              Student accounts, authentication, and the personalized career
-              dashboard will be built in the next phase.
+              Authentication and cloud accounts are not enabled yet. You can
+              use the <strong>Student Workspace</strong> immediately—your
+              progress is saved locally in this browser.
             </p>
             <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
               <button
@@ -178,14 +179,14 @@ export function Navbar() {
               >
                 Close
               </button>
-              <a
-                href="#features"
+              <Link
+                href="/workspace"
                 onClick={() => setLoginModalOpen(false)}
                 className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-4 py-2 text-sm font-semibold text-white transition-all hover:brightness-105"
               >
-                Explore Features
+                Open Student Workspace
                 <ArrowRightIcon className="h-4 w-4" />
-              </a>
+              </Link>
             </div>
           </div>
         </div>

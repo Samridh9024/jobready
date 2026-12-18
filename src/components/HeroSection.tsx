@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { STUDENT_TRACKS } from "@/data/landing";
 import { ArrowRightIcon, SparklesIcon } from "@/components/Icons";
 import { DashboardPreview } from "@/components/DashboardPreview";
@@ -37,13 +38,13 @@ export function HeroSection() {
           </p>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
-            <a
-              href="#how-it-works"
+            <Link
+              href="/workspace"
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-blue-600/20 transition-all hover:-translate-y-0.5 hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 sm:w-auto sm:text-base"
             >
               Get Started
               <ArrowRightIcon className="h-4 w-4" />
-            </a>
+            </Link>
             <a
               href="#features"
               className="inline-flex w-full items-center justify-center rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-slate-800 shadow-xs transition-all hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 sm:w-auto sm:text-base"

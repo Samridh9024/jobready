@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowRightIcon } from "@/components/Icons";
 
 export function CtaSection() {
@@ -27,13 +28,13 @@ export function CtaSection() {
               graduates.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
-              <a
-                href="#features"
+              <Link
+                href="/workspace"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 text-sm font-semibold text-slate-900 shadow-sm transition-all hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 sm:w-auto"
               >
-                Explore Features
+                Open Student Workspace
                 <ArrowRightIcon className="h-4 w-4" />
-              </a>
+              </Link>
               <a
                 href="#how-it-works"
                 className="inline-flex w-full items-center justify-center rounded-xl border border-white/25 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900 sm:w-auto"
