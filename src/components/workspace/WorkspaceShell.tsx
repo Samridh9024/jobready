@@ -14,6 +14,7 @@ import {
   MenuIcon,
   ResumeIcon,
   SkillGapIcon,
+  SparklesIcon,
 } from "@/components/Icons";
 import { useWorkspace } from "@/components/workspace/WorkspaceProvider";
 
@@ -21,7 +22,7 @@ interface WorkspaceNavItem {
   label: string;
   href: string;
   description: string;
-  icon: "dashboard" | "resume" | "career" | "skills" | "interview";
+  icon: "dashboard" | "copilot" | "resume" | "career" | "skills" | "interview";
 }
 
 const WORKSPACE_NAV_ITEMS: readonly WorkspaceNavItem[] = [
@@ -30,6 +31,12 @@ const WORKSPACE_NAV_ITEMS: readonly WorkspaceNavItem[] = [
     href: "/workspace",
     description: "Overview & profile progress",
     icon: "dashboard",
+  },
+  {
+    label: "AI Copilot",
+    href: "/workspace/copilot",
+    description: "Free-tier career mentor",
+    icon: "copilot",
   },
   {
     label: "Resume Analyzer",
@@ -67,6 +74,8 @@ function NavIcon({
   switch (name) {
     case "dashboard":
       return <DashboardGridIcon className={className} />;
+    case "copilot":
+      return <SparklesIcon className={className} />;
     case "resume":
       return <ResumeIcon className={className} />;
     case "career":
