@@ -419,6 +419,25 @@ export function CompressIcon(props: IconProps) {
   );
 }
 
+export function CodeIcon(props: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="m16 18 6-6-6-6" />
+      <path d="m8 6-6 6 6 6" />
+      <path d="m14.5 4-5 16" />
+    </svg>
+  );
+}
+
 const FEATURE_ICONS: Record<FeatureIconKey, (props: IconProps) => React.ReactElement> = {
   resume: ResumeIcon,
   compass: CompassIcon,

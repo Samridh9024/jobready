@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   ArrowLeftIcon,
   CloseIcon,
+  CodeIcon,
   CompassIcon,
   DashboardGridIcon,
   InfoIcon,
@@ -22,7 +23,14 @@ interface WorkspaceNavItem {
   label: string;
   href: string;
   description: string;
-  icon: "dashboard" | "copilot" | "resume" | "career" | "skills" | "interview";
+  icon:
+    | "dashboard"
+    | "copilot"
+    | "coding"
+    | "resume"
+    | "career"
+    | "skills"
+    | "interview";
 }
 
 const WORKSPACE_NAV_ITEMS: readonly WorkspaceNavItem[] = [
@@ -37,6 +45,12 @@ const WORKSPACE_NAV_ITEMS: readonly WorkspaceNavItem[] = [
     href: "/workspace/copilot",
     description: "Free-tier career mentor",
     icon: "copilot",
+  },
+  {
+    label: "Coding Practice",
+    href: "/workspace/coding",
+    description: "35-problem DSA tracker",
+    icon: "coding",
   },
   {
     label: "Resume Analyzer",
@@ -76,6 +90,8 @@ function NavIcon({
       return <DashboardGridIcon className={className} />;
     case "copilot":
       return <SparklesIcon className={className} />;
+    case "coding":
+      return <CodeIcon className={className} />;
     case "resume":
       return <ResumeIcon className={className} />;
     case "career":
