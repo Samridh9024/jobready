@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  ApplicationsIcon,
   ArrowLeftIcon,
   CloseIcon,
   CodeIcon,
@@ -30,6 +31,7 @@ interface WorkspaceNavItem {
   icon:
     | "dashboard"
     | "readiness"
+    | "applications"
     | "copilot"
     | "coding"
     | "mock-interview"
@@ -53,6 +55,12 @@ const WORKSPACE_NAV_ITEMS: readonly WorkspaceNavItem[] = [
     href: "/workspace/placement-readiness",
     description: "6-pillar preparation scorecard",
     icon: "readiness",
+  },
+  {
+    label: "Application Tracker",
+    href: "/workspace/applications",
+    description: "Track jobs, deadlines & stages",
+    icon: "applications",
   },
   {
     label: "AI Copilot",
@@ -122,6 +130,8 @@ function NavIcon({
       return <DashboardGridIcon className={className} />;
     case "readiness":
       return <ReadinessIcon className={className} />;
+    case "applications":
+      return <ApplicationsIcon className={className} />;
     case "copilot":
       return <SparklesIcon className={className} />;
     case "coding":
