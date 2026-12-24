@@ -14,6 +14,7 @@ import {
   JobReadyLogo,
   MenuIcon,
   MockInterviewIcon,
+  PortfolioIcon,
   ResumeIcon,
   SkillGapIcon,
   SparklesIcon,
@@ -29,6 +30,7 @@ interface WorkspaceNavItem {
     | "copilot"
     | "coding"
     | "mock-interview"
+    | "portfolio"
     | "resume"
     | "career"
     | "skills"
@@ -59,6 +61,12 @@ const WORKSPACE_NAV_ITEMS: readonly WorkspaceNavItem[] = [
     href: "/workspace/mock-interviews",
     description: "Role-based AI & rubric sessions",
     icon: "mock-interview",
+  },
+  {
+    label: "Portfolio Builder",
+    href: "/workspace/portfolio",
+    description: "Build & export local portfolio",
+    icon: "portfolio",
   },
   {
     label: "Resume Analyzer",
@@ -102,6 +110,8 @@ function NavIcon({
       return <CodeIcon className={className} />;
     case "mock-interview":
       return <MockInterviewIcon className={className} />;
+    case "portfolio":
+      return <PortfolioIcon className={className} />;
     case "resume":
       return <ResumeIcon className={className} />;
     case "career":
