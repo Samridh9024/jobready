@@ -20,6 +20,7 @@ import {
   PortfolioIcon,
   ReadinessIcon,
   ResumeIcon,
+  ScamDetectorIcon,
   SkillGapIcon,
   SparklesIcon,
 } from "@/components/Icons";
@@ -34,6 +35,7 @@ interface WorkspaceNavItem {
     | "readiness"
     | "applications"
     | "eligibility"
+    | "scam-detector"
     | "copilot"
     | "coding"
     | "mock-interview"
@@ -69,6 +71,12 @@ const WORKSPACE_NAV_ITEMS: readonly WorkspaceNavItem[] = [
     href: "/workspace/eligibility",
     description: "Rule-based requirement match",
     icon: "eligibility",
+  },
+  {
+    label: "Scam Detector",
+    href: "/workspace/scam-detector",
+    description: "Spot suspicious job red flags",
+    icon: "scam-detector",
   },
   {
     label: "AI Copilot",
@@ -142,6 +150,8 @@ function NavIcon({
       return <ApplicationsIcon className={className} />;
     case "eligibility":
       return <EligibilityIcon className={className} />;
+    case "scam-detector":
+      return <ScamDetectorIcon className={className} />;
     case "copilot":
       return <SparklesIcon className={className} />;
     case "coding":
