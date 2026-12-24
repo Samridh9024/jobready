@@ -643,6 +643,25 @@ export function ApplicationsIcon(props: IconProps) {
   );
 }
 
+export function EligibilityIcon(props: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <rect x="4" y="3" width="16" height="18" rx="2" />
+      <path d="M9 3v2h6V3" />
+      <path d="m9 13 2 2 4-4" />
+    </svg>
+  );
+}
+
 const FEATURE_ICONS: Record<FeatureIconKey, (props: IconProps) => React.ReactElement> = {
   resume: ResumeIcon,
   compass: CompassIcon,

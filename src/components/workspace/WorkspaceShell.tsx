@@ -10,6 +10,7 @@ import {
   CodeIcon,
   CompassIcon,
   DashboardGridIcon,
+  EligibilityIcon,
   GitHubIcon,
   InfoIcon,
   InterviewIcon,
@@ -32,6 +33,7 @@ interface WorkspaceNavItem {
     | "dashboard"
     | "readiness"
     | "applications"
+    | "eligibility"
     | "copilot"
     | "coding"
     | "mock-interview"
@@ -61,6 +63,12 @@ const WORKSPACE_NAV_ITEMS: readonly WorkspaceNavItem[] = [
     href: "/workspace/applications",
     description: "Track jobs, deadlines & stages",
     icon: "applications",
+  },
+  {
+    label: "Job Eligibility",
+    href: "/workspace/eligibility",
+    description: "Rule-based requirement match",
+    icon: "eligibility",
   },
   {
     label: "AI Copilot",
@@ -132,6 +140,8 @@ function NavIcon({
       return <ReadinessIcon className={className} />;
     case "applications":
       return <ApplicationsIcon className={className} />;
+    case "eligibility":
+      return <EligibilityIcon className={className} />;
     case "copilot":
       return <SparklesIcon className={className} />;
     case "coding":
