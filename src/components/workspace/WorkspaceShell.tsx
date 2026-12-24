@@ -9,6 +9,7 @@ import {
   CodeIcon,
   CompassIcon,
   DashboardGridIcon,
+  GitHubIcon,
   InfoIcon,
   InterviewIcon,
   JobReadyLogo,
@@ -31,6 +32,7 @@ interface WorkspaceNavItem {
     | "coding"
     | "mock-interview"
     | "portfolio"
+    | "github"
     | "resume"
     | "career"
     | "skills"
@@ -67,6 +69,12 @@ const WORKSPACE_NAV_ITEMS: readonly WorkspaceNavItem[] = [
     href: "/workspace/portfolio",
     description: "Build & export local portfolio",
     icon: "portfolio",
+  },
+  {
+    label: "GitHub Analyzer",
+    href: "/workspace/github",
+    description: "Public repos & skills check",
+    icon: "github",
   },
   {
     label: "Resume Analyzer",
@@ -112,6 +120,8 @@ function NavIcon({
       return <MockInterviewIcon className={className} />;
     case "portfolio":
       return <PortfolioIcon className={className} />;
+    case "github":
+      return <GitHubIcon className={className} />;
     case "resume":
       return <ResumeIcon className={className} />;
     case "career":
