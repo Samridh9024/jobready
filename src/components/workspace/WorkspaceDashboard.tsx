@@ -17,6 +17,7 @@ import {
   InterviewIcon,
   MockInterviewIcon,
   PortfolioIcon,
+  ReadinessIcon,
   ResetIcon,
   ResumeIcon,
   SkillGapIcon,
@@ -506,6 +507,28 @@ export function WorkspaceDashboard() {
             </div>
             <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-semibold text-blue-600">
               <span>Analyze public repos</span>
+              <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </div>
+          </Link>
+
+          <Link
+            href="/workspace/placement-readiness"
+            className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-purple-200 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-600"
+          >
+            <div>
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-purple-100 bg-purple-50 text-purple-600">
+                <ReadinessIcon className="h-5 w-5" />
+              </div>
+              <h3 className="mt-4 text-base font-bold text-slate-900">
+                Placement Readiness
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                View your transparent 6-pillar preparation score and next best
+                study actions.
+              </p>
+            </div>
+            <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-semibold text-purple-600">
+              <span>View readiness tracker</span>
               <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </div>
           </Link>

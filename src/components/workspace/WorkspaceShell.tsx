@@ -16,6 +16,7 @@ import {
   MenuIcon,
   MockInterviewIcon,
   PortfolioIcon,
+  ReadinessIcon,
   ResumeIcon,
   SkillGapIcon,
   SparklesIcon,
@@ -28,6 +29,7 @@ interface WorkspaceNavItem {
   description: string;
   icon:
     | "dashboard"
+    | "readiness"
     | "copilot"
     | "coding"
     | "mock-interview"
@@ -45,6 +47,12 @@ const WORKSPACE_NAV_ITEMS: readonly WorkspaceNavItem[] = [
     href: "/workspace",
     description: "Overview & profile progress",
     icon: "dashboard",
+  },
+  {
+    label: "Placement Readiness",
+    href: "/workspace/placement-readiness",
+    description: "6-pillar preparation scorecard",
+    icon: "readiness",
   },
   {
     label: "AI Copilot",
@@ -112,6 +120,8 @@ function NavIcon({
   switch (name) {
     case "dashboard":
       return <DashboardGridIcon className={className} />;
+    case "readiness":
+      return <ReadinessIcon className={className} />;
     case "copilot":
       return <SparklesIcon className={className} />;
     case "coding":
