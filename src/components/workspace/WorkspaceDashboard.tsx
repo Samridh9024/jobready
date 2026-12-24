@@ -11,11 +11,16 @@ import {
 import {
   ArrowRightIcon,
   CheckCircleIcon,
+  CodeIcon,
   CompassIcon,
+  GitHubIcon,
   InterviewIcon,
+  MockInterviewIcon,
+  PortfolioIcon,
   ResetIcon,
   ResumeIcon,
   SkillGapIcon,
+  SparklesIcon,
 } from "@/components/Icons";
 import { useWorkspace } from "@/components/workspace/WorkspaceProvider";
 import type { AcademicStage, DegreeTrack } from "@/types/workspace";
@@ -291,7 +296,7 @@ export function WorkspaceDashboard() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
           <Link
             href="/workspace/resume"
             className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
@@ -391,6 +396,116 @@ export function WorkspaceDashboard() {
               <span>
                 {practicedCount} / {totalQuestions} practiced
               </span>
+              <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </div>
+          </Link>
+
+          <Link
+            href="/workspace/copilot"
+            className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          >
+            <div>
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-blue-600">
+                <SparklesIcon className="h-5 w-5" />
+              </div>
+              <h3 className="mt-4 text-base font-bold text-slate-900">
+                AI Copilot
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                Ask career, resume, skill-gap, or interview prep questions using
+                the Gemini Free Tier.
+              </p>
+            </div>
+            <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-semibold text-blue-600">
+              <span>Open AI Copilot</span>
+              <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </div>
+          </Link>
+
+          <Link
+            href="/workspace/coding"
+            className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-purple-200 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-600"
+          >
+            <div>
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-purple-100 bg-purple-50 text-purple-600">
+                <CodeIcon className="h-5 w-5" />
+              </div>
+              <h3 className="mt-4 text-base font-bold text-slate-900">
+                Coding Practice
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                Track 35 placement DSA problems across 7 topics with hints and
+                complexity guides.
+              </p>
+            </div>
+            <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-semibold text-purple-600">
+              <span>35 DSA problems</span>
+              <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </div>
+          </Link>
+
+          <Link
+            href="/workspace/mock-interviews"
+            className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          >
+            <div>
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-blue-600">
+                <MockInterviewIcon className="h-5 w-5" />
+              </div>
+              <h3 className="mt-4 text-base font-bold text-slate-900">
+                Mock Interviews
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                Practice role-based 3- or 5-question sessions with AI or offline
+                rubric feedback.
+              </p>
+            </div>
+            <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-semibold text-blue-600">
+              <span>Start mock session</span>
+              <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </div>
+          </Link>
+
+          <Link
+            href="/workspace/portfolio"
+            className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-purple-200 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-600"
+          >
+            <div>
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-purple-100 bg-purple-50 text-purple-600">
+                <PortfolioIcon className="h-5 w-5" />
+              </div>
+              <h3 className="mt-4 text-base font-bold text-slate-900">
+                Portfolio Builder
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                Build your developer portfolio locally and export HTML,
+                Markdown, JSON, or PDF.
+              </p>
+            </div>
+            <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-semibold text-purple-600">
+              <span>Build local portfolio</span>
+              <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </div>
+          </Link>
+
+          <Link
+            href="/workspace/github"
+            className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+          >
+            <div>
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-blue-600">
+                <GitHubIcon className="h-5 w-5" />
+              </div>
+              <h3 className="mt-4 text-base font-bold text-slate-900">
+                GitHub Analyzer
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                Inspect public repositories, primary languages, and metadata
+                improvement tips.
+              </p>
+            </div>
+            <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-semibold text-blue-600">
+              <span>Analyze public repos</span>
               <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </div>
           </Link>
