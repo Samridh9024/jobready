@@ -438,6 +438,26 @@ export function CodeIcon(props: IconProps) {
   );
 }
 
+export function MockInterviewIcon(props: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <rect x="9" y="2" width="6" height="11" rx="3" />
+      <path d="M5 10a7 7 0 0 0 14 0" />
+      <path d="M12 17v5" />
+      <path d="M8 22h8" />
+    </svg>
+  );
+}
+
 const FEATURE_ICONS: Record<FeatureIconKey, (props: IconProps) => React.ReactElement> = {
   resume: ResumeIcon,
   compass: CompassIcon,

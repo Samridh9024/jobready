@@ -13,6 +13,7 @@ import {
   InterviewIcon,
   JobReadyLogo,
   MenuIcon,
+  MockInterviewIcon,
   ResumeIcon,
   SkillGapIcon,
   SparklesIcon,
@@ -27,6 +28,7 @@ interface WorkspaceNavItem {
     | "dashboard"
     | "copilot"
     | "coding"
+    | "mock-interview"
     | "resume"
     | "career"
     | "skills"
@@ -51,6 +53,12 @@ const WORKSPACE_NAV_ITEMS: readonly WorkspaceNavItem[] = [
     href: "/workspace/coding",
     description: "35-problem DSA tracker",
     icon: "coding",
+  },
+  {
+    label: "Mock Interviews",
+    href: "/workspace/mock-interviews",
+    description: "Role-based AI & rubric sessions",
+    icon: "mock-interview",
   },
   {
     label: "Resume Analyzer",
@@ -92,6 +100,8 @@ function NavIcon({
       return <SparklesIcon className={className} />;
     case "coding":
       return <CodeIcon className={className} />;
+    case "mock-interview":
+      return <MockInterviewIcon className={className} />;
     case "resume":
       return <ResumeIcon className={className} />;
     case "career":
