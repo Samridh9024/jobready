@@ -700,9 +700,19 @@ export function LearningIcon(props: IconProps) {
 }
 
 const FEATURE_ICONS: Record<FeatureIconKey, (props: IconProps) => React.ReactElement> = {
+  copilot: SparklesIcon,
   resume: ResumeIcon,
   compass: CompassIcon,
   skills: SkillGapIcon,
+  coding: CodeIcon,
+  mockInterview: MockInterviewIcon,
+  portfolio: PortfolioIcon,
+  github: GitHubIcon,
+  readiness: ReadinessIcon,
+  applications: ApplicationsIcon,
+  eligibility: EligibilityIcon,
+  scamDetector: ScamDetectorIcon,
+  learning: LearningIcon,
   interview: InterviewIcon,
 };
 

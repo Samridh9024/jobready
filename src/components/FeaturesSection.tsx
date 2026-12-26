@@ -32,21 +32,22 @@ export function FeaturesSection() {
             Platform Features
           </p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-            Focused Tools for Every Stage of Career Preparation
+            A Comprehensive Career Preparation Platform
           </h2>
           <p className="mt-4 text-base leading-relaxed text-slate-600">
-            Move from classroom learning to placement readiness with four
-            practical tools tailored for technical students and fresh graduates.
+            Move from classroom learning to placement readiness with free-tier
+            AI guidance, transparent rule-based analyzers, and local workspace
+            tools tailored for technical students and fresh graduates.
           </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
           {FEATURES.map((feature) => {
             const styles = getAccentClasses(feature.accent);
             return (
               <article
                 key={feature.id}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg hover:shadow-slate-900/5 sm:p-8"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg hover:shadow-slate-900/5 sm:p-7"
               >
                 <div
                   aria-hidden="true"
@@ -54,10 +55,15 @@ export function FeaturesSection() {
                 />
 
                 <div>
-                  <div
-                    className={`inline-flex h-12 w-12 items-center justify-center rounded-xl border ${styles.iconBox}`}
-                  >
-                    <FeatureIcon name={feature.icon} className="h-6 w-6" />
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div
+                      className={`inline-flex h-12 w-12 items-center justify-center rounded-xl border ${styles.iconBox}`}
+                    >
+                      <FeatureIcon name={feature.icon} className="h-6 w-6" />
+                    </div>
+                    <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-700">
+                      {feature.modeLabel}
+                    </span>
                   </div>
 
                   <h3 className="mt-5 text-xl font-bold text-slate-900">

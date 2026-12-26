@@ -1,7 +1,17 @@
 export type FeatureIconKey =
+  | "copilot"
   | "resume"
   | "compass"
   | "skills"
+  | "coding"
+  | "mockInterview"
+  | "portfolio"
+  | "github"
+  | "readiness"
+  | "applications"
+  | "eligibility"
+  | "scamDetector"
+  | "learning"
   | "interview";
 
 export type AccentTone = "blue" | "purple";
@@ -14,6 +24,7 @@ export interface NavLinkItem {
 export interface FeatureItem {
   id: string;
   title: string;
+  modeLabel: string;
   description: string;
   highlights: readonly string[];
   icon: FeatureIconKey;
@@ -60,56 +71,172 @@ export const STUDENT_TRACKS: readonly string[] = [
 
 export const FEATURES: readonly FeatureItem[] = [
   {
-    id: "ai-resume-analyzer",
-    title: "AI Resume Analyzer",
+    id: "ai-copilot",
+    title: "AI Copilot",
+    modeLabel: "AI-Powered · Gemini Free Tier",
     description:
-      "Helps students identify resume improvements across formatting, project descriptions, and role-relevant keywords before applying.",
+      "Conversational career assistant using the Gemini Free Tier for multi-turn guidance on career direction, projects, skill plans, and interview prep.",
     highlights: [
-      "Structure and readability checks",
-      "Action-verb and project impact tips",
-      "Role-aligned keyword suggestions",
+      "Optional workspace context toggle (OFF by default)",
+      "Suggested prompts and copyable replies",
+      "Transparent free-tier quota & privacy notice",
+    ],
+    icon: "copilot",
+    accent: "purple",
+  },
+  {
+    id: "rule-based-resume-analyzer",
+    title: "Rule-Based Resume Analyzer",
+    modeLabel: "Rule-Based · No AI",
+    description:
+      "Checks resume sections, role-relevant keywords, action verbs, and completeness using transparent, deterministic rule-based logic.",
+    highlights: [
+      "Core section and completeness checks",
+      "Action-verb and quantified metric cues",
+      "Target-role keyword feedback (0–100 breakdown)",
     ],
     icon: "resume",
     accent: "blue",
   },
   {
-    id: "career-path-finder",
-    title: "Career Path Finder",
+    id: "career-and-skill-gap-tools",
+    title: "Career Paths & Skill Gap Analyzer",
+    modeLabel: "Sample Data · Local Tool",
     description:
-      "Explores career options based on your interests, academic background, and technical strengths so you can pick a clear direction.",
+      "Matches your interests and current skills against sample early-career tech roles and tracks missing skills locally week by week.",
     highlights: [
-      "Compare software, data, cloud, and QA roles",
-      "Understand day-to-day responsibilities",
-      "Match paths to your degree strengths",
+      "Compare 6 sample entry-level tech tracks",
+      "Prioritize High, Medium, and Foundational gaps",
+      "Interactive role readiness progress bar",
     ],
-    icon: "compass",
+    icon: "skills",
     accent: "purple",
   },
   {
-    id: "skill-gap-analyzer",
-    title: "Skill Gap Analyzer",
+    id: "coding-practice",
+    title: "Coding Practice (DSA Tracker)",
+    modeLabel: "Local Tracker · Study Guide",
     description:
-      "Identifies skills that need improvement by comparing what you currently know against the expectations of entry-level tech roles.",
+      "Tracks 35 beginner-friendly placement DSA problems across 7 core topics with problem statements, step-by-step hints, and personal notes.",
     highlights: [
-      "Spot missing core and tool skills early",
-      "Prioritize topics by placement impact",
-      "Track steady progress week by week",
+      "Solved, Needs Review, and Not Started states",
+      "Target time and space complexity guides",
+      "Topic, difficulty, and search filters",
     ],
-    icon: "skills",
+    icon: "coding",
     accent: "blue",
   },
   {
-    id: "interview-preparation",
-    title: "Interview Preparation",
+    id: "mock-interviews-and-prep",
+    title: "Mock Interviews & Question Prep",
+    modeLabel: "AI + Offline Rubric",
     description:
-      "Helps students practice technical and HR interviews with structured questions, answer frameworks, and confidence-building guidance.",
+      "Pairs a practice question bank with 3- or 5-question role sessions evaluated by Gemini Free Tier or an explicit offline Local Rubric Check.",
     highlights: [
-      "Technical fundamentals and coding topics",
-      "Behavioral and HR question practice",
-      "Clear explanation habits for freshers",
+      "Correctness, clarity, and completeness feedback",
+      "Distinguishes Gemini AI from offline rubric checks",
+      "Review past session answers and follow-up prompts",
     ],
-    icon: "interview",
+    icon: "mockInterview",
     accent: "purple",
+  },
+  {
+    id: "portfolio-builder",
+    title: "Portfolio Builder",
+    modeLabel: "Local Builder · File Export",
+    description:
+      "Builds an editable developer portfolio in your browser with live responsive preview and downloadable local exports.",
+    highlights: [
+      "Optional one-click import from workspace profile",
+      "Export standalone HTML, Markdown, JSON, or PDF",
+      "Escaped HTML & HTTP/HTTPS-only link checks",
+    ],
+    icon: "portfolio",
+    accent: "blue",
+  },
+  {
+    id: "github-analyzer",
+    title: "GitHub Analyzer",
+    modeLabel: "Public GitHub API",
+    description:
+      "Inspects public owned GitHub repositories, primary languages returned by GitHub, and actionable profile metadata tips without tokens.",
+    highlights: [
+      "Analyzes up to 30 recent public owned repos",
+      "Respects rate-limit headers with local caching",
+      "Non-destructive import into Portfolio Builder",
+    ],
+    icon: "github",
+    accent: "purple",
+  },
+  {
+    id: "placement-readiness-tracker",
+    title: "Placement Readiness Tracker",
+    modeLabel: "Deterministic · 6 Pillars",
+    description:
+      "Summarizes your saved workspace preparation across profile, resume, DSA, interviews, portfolio, and public GitHub presence out of 100 points.",
+    highlights: [
+      "Transparent pillar formulas & status badges",
+      "Prioritized Next Best Actions from gaps",
+      "Clearly framed as prep progress, not job odds",
+    ],
+    icon: "readiness",
+    accent: "blue",
+  },
+  {
+    id: "application-tracker",
+    title: "Application Tracker",
+    modeLabel: "Local Workspace Tool",
+    description:
+      "Organizes internship and job applications across 6 hiring stages with interview notes and local-calendar deadline reminders.",
+    highlights: [
+      "Status counts across Saved through Offer/Rejected",
+      "Highlights overdue and 7-day upcoming deadlines",
+      "Search, filter, sort, and inline status updates",
+    ],
+    icon: "applications",
+    accent: "purple",
+  },
+  {
+    id: "job-eligibility-checker",
+    title: "Job Eligibility Checker",
+    modeLabel: "Rule-Based · No AI",
+    description:
+      "Compares your degree, CGPA, percentage, graduation year, skills, and experience against stated posting requirements using transparent rules.",
+    highlights: [
+      "Separates unmet criteria from missing info",
+      "Exact case-insensitive skill match breakdown",
+      "Practical next steps without fake equivalencies",
+    ],
+    icon: "eligibility",
+    accent: "blue",
+  },
+  {
+    id: "job-scam-detector",
+    title: "Job Scam Detector",
+    modeLabel: "Rule-Based · Local Scrubbing",
+    description:
+      "Scans suspicious job or internship messages locally for upfront fee asks, OTP/password requests, unrealistic guarantees, and deceptive links.",
+    highlights: [
+      "6 warning categories & verification checklist",
+      "Scrubs sensitive OTP/PIN/password patterns locally",
+      "Honest limitations (Low Risk is not verified safe)",
+    ],
+    icon: "scamDetector",
+    accent: "purple",
+  },
+  {
+    id: "learning-roadmap-hub",
+    title: "Learning Roadmap & Resource Hub",
+    modeLabel: "100% Free Resources",
+    description:
+      "Guides learning across 6 developer roadmaps with Beginner, Intermediate, and Advanced checklists plus 39 curated free official study links.",
+    highlights: [
+      "Ordered skill checklists & stage project ideas",
+      "Searchable docs, free courses, and practice sites",
+      "Bookmark favorite resources locally",
+    ],
+    icon: "learning",
+    accent: "blue",
   },
 ];
 
