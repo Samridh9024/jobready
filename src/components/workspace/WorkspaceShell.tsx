@@ -15,6 +15,7 @@ import {
   InfoIcon,
   InterviewIcon,
   JobReadyLogo,
+  LearningIcon,
   MenuIcon,
   MockInterviewIcon,
   PortfolioIcon,
@@ -36,6 +37,7 @@ interface WorkspaceNavItem {
     | "applications"
     | "eligibility"
     | "scam-detector"
+    | "learning"
     | "copilot"
     | "coding"
     | "mock-interview"
@@ -77,6 +79,12 @@ const WORKSPACE_NAV_ITEMS: readonly WorkspaceNavItem[] = [
     href: "/workspace/scam-detector",
     description: "Spot suspicious job red flags",
     icon: "scam-detector",
+  },
+  {
+    label: "Learning Hub",
+    href: "/workspace/learning",
+    description: "Roadmaps & free study links",
+    icon: "learning",
   },
   {
     label: "AI Copilot",
@@ -152,6 +160,8 @@ function NavIcon({
       return <EligibilityIcon className={className} />;
     case "scam-detector":
       return <ScamDetectorIcon className={className} />;
+    case "learning":
+      return <LearningIcon className={className} />;
     case "copilot":
       return <SparklesIcon className={className} />;
     case "coding":
